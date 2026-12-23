@@ -1,0 +1,20 @@
+[package]
+name = "notchcore"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "notchcore"
+crate-type = ["cdylib", "rlib"]
+
+# Zero external crates on purpose: JNI exports are hand-written
+# extern "C" functions with primitive arguments only, so the cloud
+# build has no crates.io dependency risk.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
